@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexStore | Premium E-commerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">NexStore</div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search products...">
+        </div>
+        <div class="nav-icons">
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar">
+            <h3>Filters</h3>
+            <div class="filter-group">
+                <h4>Category</h4>
+                <label><input type="checkbox" class="category-filter" value="Electronics"> Electronics</label>
+                <label><input type="checkbox" class="category-filter" value="Fashion"> Fashion</label>
+                <label><input type="checkbox" class="category-filter" value="Home"> Home</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Price Range</h4>
+                <input type="range" id="priceRange" min="0" max="1000" value="1000">
+                <p>Max Price: $<span id="priceValue">1000</span></p>
+            </div>
+
+            <div class="filter-group">
+                <h4>Sort By</h4>
+                <select id="sortSelect">
+                    <option value="default">Featured</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <main class="product-grid" id="productGrid">
+            <!-- Products will be injected here by JS -->
+        </main>
+    </div>
+
+    <!-- Cart Sidebar Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleCart()">&times;</span>
+            <h2>Your Cart</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                Total: $<span id="totalAmount">0</span>
+            </div>
+            <button class="checkout-btn" onclick="startCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Stepper Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content checkout-step-container">
+            <div class="steps">
+                <div class="step active" id="s1">Shipping</div>
+                <div class="step" id="s2">Payment</div>
+                <div class="step" id="s3">Success</div>
+            </div>
+            
+            <div id="stepContent">
+                <!-- Step 1: Shipping -->
+                <div id="step1">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="text" placeholder="Address" required>
+                    <button onclick="nextStep(2)">Next: Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
